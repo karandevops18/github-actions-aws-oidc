@@ -1,0 +1,27 @@
+# Private learning documentation - never push to GitHub
+/docs/concepts.md
+/docs/commands.md
+/docs/troubleshooting-scenarios.md
+/docs/validation-results.md
+/docs/cleanup.md
+/docs/cheat-sheet.md
+/docs/interview-questions.md
+
+# Terraform sensitive/local files
+*.tfstate
+*.tfstate.*
+*.tfvars
+!*.tfvars.example
+.terraform/
+crash.log
+
+# Secrets and credentials
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+
+# Local files
+.DS_Store
+Thumbs.db
