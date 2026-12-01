@@ -1,0 +1,27 @@
+name: AWS OIDC Authentication Test
+
+on:
+  workflow_dispatch:
+
+permissions:
+  id-token: write
+
+jobs:
+  aws-oidc-authentication:
+    name: Authenticate to AWS using OIDC
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Configure AWS Credentials
+        uses: aws-actions/configure-aws-credentials@v6.3.1
+        with:
+          role-to-assume: arn:aws:iam::637131561898:role/GitHubActions-OIDC-Role
+          aws-region: us-east-2
+          role-session-name: GitHubActions-${{ github.run_id }}
+          mask-aws-account-id: true
+          allowed-account-ids: "637131561898"
+
+      - name: Verify AWS Identity
+        run: |
+          echo "Verifying AWS identity..."
+          aws sts get-caller-identity
